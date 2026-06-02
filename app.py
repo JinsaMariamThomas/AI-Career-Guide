@@ -5,7 +5,7 @@ app = Flask(__name__)
 
 # GEMINI API
 client = genai.Client(
-    api_key="AIzaSyAwtmWFbRMq-oMmy_iUaTLdsaZ1o5yMA5E"
+    api_key="Paste the api key" #everyone has unique API
 )
 
 # STORE CHAT
