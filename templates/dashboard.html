@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Career Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='dashboard.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>Student Stats</h2>
+
+        <div class="card">
+            <h3>AI Readiness</h3>
+            <div class="progress">
+                <div class="progress-fill"></div>
+            </div>
+            <p>82%</p>
+        </div>
+
+        <div class="card">
+            <h3>Career Stream</h3>
+            <p>Business AI Analyst </p>
+        </div>
+
+        <div class="card">
+            <h3>Learning Streak</h3>
+            <p>6 Days </p>
+        </div>
+
+    </div>
+
+    <!-- MAIN CHAT AREA -->
+
+    <div class="main">
+
+        <div class="welcome-box">
+
+            <h1>
+                Welcome {{ name }} 
+            </h1>
+
+            <p>
+                Your AI Career Journey Starts Here
+            </p>
+
+        </div>
+
+        <!-- CHAT AREA -->
+
+        <div class="chat-box" id="chatBox">
+
+            {% for chat in chats %}
+
+            <div class="user-message">
+                {{ chat.user }}
+            </div>
+
+            <div class="ai-message">
+
+                {{ chat.ai }}
+
+                <button
+                    class="speak-btn"
+                    onclick="speakText(`{{ chat.ai }}`)"
+                >
+                    🔊
+                </button>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- INPUT -->
+
+        <form method="POST" class="input-area">
+
+            <input
+                type="text"
+                name="message"
+                placeholder="Ask your AI career guide..."
+                required
+            >
+
+            <button type="submit">
+                Send 🚀
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- VOICE SCRIPT -->
+
+    <script>
+
+        function speakText(text) {
+
+            let speech = new SpeechSynthesisUtterance(text);
+
+            speech.lang = "en-US";
+
+            speech.rate = 1;
+
+            window.speechSynthesis.speak(speech);
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,241 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.7),
+            rgba(0,0,0,0.7)
+        ),
+        url("/static/images/ai_bg.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    overflow: hidden;
+}
+
+/* CENTER CONTENT */
+
+.overlay {
+
+    height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+}
+
+/* MAIN TITLE */
+
+.main-title {
+
+    font-size: 70px;
+
+    color: cyan;
+
+    text-shadow:
+        0 0 20px cyan;
+
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+
+    from {
+        text-shadow:
+            0 0 10px cyan;
+    }
+
+    to {
+        text-shadow:
+            0 0 30px white;
+    }
+}
+
+/* TYPING EFFECT */
+
+.typing-text {
+
+    margin-top: 20px;
+
+    font-size: 24px;
+
+    color: white;
+
+    width: 0;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    border-right: 3px solid cyan;
+
+    animation:
+        typing 4s steps(40, end) forwards,
+        blink 0.7s infinite;
+}
+
+@keyframes typing {
+
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 520px;
+    }
+}
+
+@keyframes blink {
+
+    50% {
+        border-color: transparent;
+    }
+}
+
+/* BUTTON */
+
+.overlay button {
+
+    margin-top: 40px;
+
+    padding: 15px 40px;
+
+    border: none;
+
+    border-radius: 15px;
+
+    background: cyan;
+
+    color: black;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.overlay button:hover {
+
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 25px cyan;
+}
+
+/* LOGIN POPUP */
+
+.login-popup {
+
+    display: none;
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: rgba(255,255,255,0.1);
+
+    backdrop-filter: blur(15px);
+
+    padding: 40px;
+
+    border-radius: 25px;
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    box-shadow:
+        0 0 25px rgba(0,255,255,0.3);
+
+    animation: popup 0.5s ease;
+}
+
+@keyframes popup {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, -40%);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%);
+    }
+}
+
+.login-popup h2 {
+
+    color: cyan;
+
+    margin-bottom: 20px;
+
+    text-align: center;
+}
+
+.login-popup input {
+
+    width: 100%;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    margin-top: 15px;
+
+    background: rgba(255,255,255,0.1);
+
+    color: white;
+
+    font-size: 16px;
+}
+
+.login-popup button {
+
+    width: 100%;
+
+    padding: 15px;
+
+    margin-top: 20px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: cyan;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}

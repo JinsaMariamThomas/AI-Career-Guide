@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Career Guide</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <div class="overlay">
+
+        <h1 class="main-title">
+            AI Career Guide
+        </h1>
+
+        <p class="typing-text">
+            Helping students discover their future...
+        </p>
+
+        <button onclick="showLogin()">
+            Get Started
+        </button>
+
+    </div>
+
+    <div class="login-popup" id="loginBox">
+
+        <form method="POST">
+
+            <h2>Welcome Student</h2>
+
+            <input
+                type="text"
+                name="student_name"
+                placeholder="Enter your name"
+                required
+            >
+
+            <button type="submit">
+                Continue
+            </button>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        function showLogin() {
+
+            document
+                .getElementById("loginBox")
+                .style.display = "block";
+        }
+
+    </script>
+
+</body>
+
+</html>
